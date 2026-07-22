@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .result {
+            background-color: #f0f8ff;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #4CAF50;
+        }
+        .result-item {
+            margin: 15px 0;
+        }
+        .label {
+            color: #555;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .value {
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .suggestion {
+            background-color: #fffacd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #ffa500;
+        }
+        .suggestion-title {
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .suggestion-text {
+            color: #333;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Crop Prediction Result</h1>
+        <div class="result">
+            <div class="result-item">
+                <div class="label">Predicted Crop Type:</div>
+                <div class="value">{{ crop }}</div>
+            </div>
+            <div class="result-item">
+                <div class="label">Confidence Score:</div>
+                <div class="value">{{ confidence * 100 }}%</div>
+            </div>
+        </div>
+        <div class="suggestion">
+            <div class="suggestion-title">📋 Recommendation:</div>
+            <div class="suggestion-text">{{ suggestion }}</div>
+        </div>
+        <div class="nav-links">
+            <a href="/predict">New Prediction</a>
+            <a href="/">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
